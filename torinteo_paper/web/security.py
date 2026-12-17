@@ -203,7 +203,7 @@ class BoundaryMiddleware:
             if message["type"] == "http.response.start":
                 message.setdefault("headers", []).extend([
                     (b"x-content-type-options", b"nosniff"),
-                    (b"referrer-policy", b"same-origin"),
+                    (b"referrer-policy", b"no-referrer" if scope["path"].startswith("/api/") else b"same-origin"),
                     (b"x-frame-options", b"DENY"),
                     (b"content-security-policy", b"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"),
                 ])
